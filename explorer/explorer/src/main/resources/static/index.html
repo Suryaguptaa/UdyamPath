@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>UdyamPath | Skill-to-Enterprise Explorer</title>
+    <script>
+        try {
+            const saved = localStorage.getItem("udyampath-theme");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+        } catch {}
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="shell navigation">
+            <a href="#explore" class="brand" aria-label="UdyamPath home">
+                <span class="brand-mark" aria-hidden="true">U</span>
+                <span>Udyam<span class="brand-accent">Path</span><small>Skill to enterprise</small></span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#explore" data-view="explore">Explore</a>
+                <a href="#assistant" data-view="assistant">AI Assistant</a>
+                <a href="#saved" data-view="saved">Saved <span id="savedCount" class="count-badge" hidden></span></a>
+            </nav>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch colour theme">
+                <span id="themeIcon" aria-hidden="true">☾</span>
+                <span id="themeLabel">Dark</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main" class="shell" tabindex="-1">
+        <section id="exploreView" class="view" aria-labelledby="exploreHeading">
+            <div class="hero">
+                <div class="hero-copy">
+                    <h1 id="exploreHeading" tabindex="-1">Your skills.<br><span>New possibilities.</span></h1>
+                    <p>Discover practical business opportunities, understand what you need, and take the first step towards your own enterprise.</p>
+                    <a class="text-link" href="#assistant">Not sure where to begin? Ask the AI assistant <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="journey-preview">
+                    <h2>From skill to enterprise</h2>
+                    <ol>
+                        <li><span>1</span> Skill</li>
+                        <li><span>2</span> Product</li>
+                        <li><span>3</span> Machinery</li>
+                        <li><span>4</span> Cost</li>
+                        <li><span>5</span> Quality</li>
+                        <li><span>6</span> Market</li>
+                        <li><span>7</span> Enterprise</li>
+                    </ol>
+                </div>
+            </div>
+
+            <section class="catalogue" aria-labelledby="catalogueHeading">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="catalogueHeading">Explore pathways</h2>
+                        <p>Search for a skill, product or sector.</p>
+                    </div>
+                    <span id="resultCount" class="results-count" aria-live="polite"></span>
+                </div>
+                <form id="searchForm" class="search-form" role="search">
+                    <label class="sr-only" for="searchInput">Search enterprise pathways</label>
+                    <span class="search-icon" aria-hidden="true"></span>
+                    <input id="searchInput" type="search" placeholder="Try stitching, millet or solar" autocomplete="off">
+                    <button id="clearSearch" class="quiet-button" type="button" hidden>Clear</button>
+                    <button class="button primary" type="submit">Search</button>
+                </form>
+                <div id="sectorFilters" class="filters" role="group" aria-label="Filter by sector"></div>
+                <div id="catalogueStatus" class="status" role="status"></div>
+                <div id="pathwayGrid" class="pathway-grid" aria-busy="false"></div>
+            </section>
+        </section>
+
+        <section id="assistantView" class="view assistant-view" aria-labelledby="assistantHeading" hidden>
+            <div class="page-heading">
+                <h1 id="assistantHeading" tabindex="-1">Ask the AI assistant</h1>
+                <p>Tell us about your skills, interests or budget. Get guidance based on the UdyamPath catalogue.</p>
+            </div>
+            <div class="assistant-layout">
+                <aside class="prompt-panel surface" aria-labelledby="promptHeading">
+                    <h2 id="promptHeading">Start with a question</h2>
+                    <div id="starterPrompts" class="starter-prompts">
+                        <button type="button" data-prompt="I know stitching. What business can I start?">I know stitching. What business can I start?</button>
+                        <button type="button" data-prompt="What enterprises can I explore with ₹30,000?">What can I explore with ₹30,000?</button>
+                        <button type="button" data-prompt="What machinery is needed for millet flour production?">What machinery is needed for millet flour?</button>
+                        <button type="button" data-prompt="Where can I sell bamboo products?">Where can I sell bamboo products?</button>
+                    </div>
+                    <p class="small-note">Answers use the available catalogue. Estimates are illustrative, and each question is answered independently.</p>
+                </aside>
+                <section class="chat surface" aria-label="AI conversation">
+                    <div class="chat-header">
+                        <div class="assistant-identity">
+                            <span class="assistant-mark" aria-hidden="true">✦</span>
+                            <div><h2>UdyamPath AI</h2><p>Powered by Gemini</p></div>
+                        </div>
+                        <button id="clearChat" class="button secondary compact" type="button">Clear chat</button>
+                    </div>
+                    <div id="chatMessages" class="chat-messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions text" tabindex="0"></div>
+                    <div id="chatError" class="chat-error" role="alert" hidden></div>
+                    <form id="chatForm" class="chat-form">
+                        <label for="questionInput" class="sr-only">Your question</label>
+                        <div class="composer">
+                            <textarea id="questionInput" rows="2" maxlength="500" placeholder="Ask about a skill or enterprise…" required></textarea>
+                            <button id="sendQuestion" class="button primary" type="submit">Send <span aria-hidden="true">↑</span></button>
+                        </div>
+                        <div class="composer-meta"><span>Enter to send · Shift + Enter for a new line</span><span id="characterCount">0 / 500</span></div>
+                    </form>
+                </section>
+            </div>
+        </section>
+
+        <section id="savedView" class="view saved-view" aria-labelledby="savedHeading" hidden>
+            <div class="page-heading">
+                <h1 id="savedHeading" tabindex="-1">Saved pathways</h1>
+                <p>Keep useful opportunities together. Your saved list stays on this device.</p>
+            </div>
+            <div id="savedStatus" class="status" role="status"></div>
+            <div id="savedGrid" class="pathway-grid" aria-busy="false"></div>
+        </section>
+    </main>
+
+    <dialog id="pathwayDialog" class="pathway-dialog" aria-labelledby="detailHeading">
+        <div class="dialog-top">
+            <span>Enterprise pathway</span>
+            <button id="closeDialog" class="icon-button" type="button" aria-label="Close pathway details" autofocus>×</button>
+        </div>
+        <div id="pathwayDetails" class="dialog-content"></div>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="shell footer-content">
+            <div><strong>UdyamPath</strong><p>Skill-to-Enterprise Pathway Explorer</p></div>
+            <p>Prototype for exploring livelihood opportunities. Costs and market information are indicative.</p>
+        </div>
+    </footer>
+</body>
+</html>
