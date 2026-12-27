@@ -1,4 +1,4 @@
-\# UdyamPath
+﻿\# UdyamPath
 
 
 
@@ -130,37 +130,37 @@ The application follows a layered architecture that separates presentation, busi
 
 UdyamPath/
 
-└── explorer/
+â””â”€â”€ explorer/
 
-&#x20;   └── explorer/
+&#x20;   â””â”€â”€ explorer/
 
-&#x20;       ├── pom.xml
+&#x20;       â”œâ”€â”€ pom.xml
 
-&#x20;       └── src/
+&#x20;       â””â”€â”€ src/
 
-&#x20;           ├── main/
+&#x20;           â”œâ”€â”€ main/
 
-&#x20;           │   ├── java/com/udyampath/explorer/
+&#x20;           â”‚   â”œâ”€â”€ java/com/udyampath/explorer/
 
-&#x20;           │   │   ├── controller/
+&#x20;           â”‚   â”‚   â”œâ”€â”€ controller/
 
-&#x20;           │   │   ├── service/
+&#x20;           â”‚   â”‚   â”œâ”€â”€ service/
 
-&#x20;           │   │   ├── repository/
+&#x20;           â”‚   â”‚   â”œâ”€â”€ repository/
 
-&#x20;           │   │   ├── entity/
+&#x20;           â”‚   â”‚   â”œâ”€â”€ entity/
 
-&#x20;           │   │   ├── dto/
+&#x20;           â”‚   â”‚   â”œâ”€â”€ dto/
 
-&#x20;           │   │   └── exception/
+&#x20;           â”‚   â”‚   â””â”€â”€ exception/
 
-&#x20;           │   └── resources/
+&#x20;           â”‚   â””â”€â”€ resources/
 
-&#x20;           │       ├── prompts/
+&#x20;           â”‚       â”œâ”€â”€ prompts/
 
-&#x20;           │       └── static/
+&#x20;           â”‚       â””â”€â”€ static/
 
-&#x20;           └── test/
+&#x20;           â””â”€â”€ test/
 
 ```
 
@@ -196,7 +196,7 @@ Clone the repository:
 
 git clone https://github.com/Suryaguptaa/UdyamPath.git
 
-cd UdyamPath/explorer/explorer
+cd UdyamPath
 
 ```
 
@@ -270,7 +270,7 @@ Functional prototype developed to demonstrate the potential of AI-assisted skill
 
 
 
-Backend Development · Java · Spring Boot · Generative AI
+Backend Development Â· Java Â· Spring Boot Â· Generative AI
 
 
 
@@ -283,4 +283,5 @@ Backend Development · Java · Spring Boot · Generative AI
 
 
 \*Bridging the gap between skills, opportunities, and sustainable entrepreneurship.\*
+
 
